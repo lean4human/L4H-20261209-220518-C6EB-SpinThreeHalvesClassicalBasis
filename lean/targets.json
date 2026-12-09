@@ -9,5 +9,35 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261209-220518-C6EB-SpinThreeHalvesClassicalBasis",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $U_4^{\\mathrm c}$ be the matrix in Eq. (21).\n\n$$\nU_4^{\\mathrm c}=\\frac{1}{\\sqrt{18(3-2\\sqrt{2})}}\n\\begin{pmatrix}\n1 & 1 & 1 & \\tau\\sqrt{3}\\\\\n\\nu & \\nu\\omega_3 & \\nu\\omega_3^2 & 0\\\\\n\\nu & \\nu\\omega_3^2 & \\nu\\omega_3 & 0\\\\\n\\tau & \\tau & \\tau & -\\sqrt{3}\n\\end{pmatrix}.\n$$\n\nHere $\\nu=\\sqrt{3}(2-\\sqrt{2})$, $\\tau=3-2\\sqrt{2}$ and $\\omega_3=(-1+i\\sqrt{3})/2=e^{2\\pi i/3}$.\n\nShow that $U_4^{\\mathrm c}$ is unitary and attains the global minimum of the mean one-qubit anticoherence, namely\n\n$$\n\\mathcal B_1(U)\\ge \\frac19\\qquad(U\\in\\mathrm U(4)),\n\\qquad\n\\mathcal B_1(U_4^{\\mathrm c})=\\frac19.\n$$",
+          "title": "Rudziński–Burchardt–Życzkowski Conjecture 1 on the most classical spin-3/2 basis",
+          "value": "The bound gives the exact least average anticoherence compatible with a complete orthogonal spin-3/2 measurement."
+        },
+        "zh": {
+          "statement": "记式 (21) 的候选矩阵为 $U_4^{\\mathrm c}$。\n\n$$\nU_4^{\\mathrm c}=\\frac{1}{\\sqrt{18(3-2\\sqrt{2})}}\n\\begin{pmatrix}\n1 & 1 & 1 & \\tau\\sqrt{3}\\\\\n\\nu & \\nu\\omega_3 & \\nu\\omega_3^2 & 0\\\\\n\\nu & \\nu\\omega_3^2 & \\nu\\omega_3 & 0\\\\\n\\tau & \\tau & \\tau & -\\sqrt{3}\n\\end{pmatrix}.\n$$\n\n其中 $\\nu=\\sqrt{3}(2-\\sqrt{2})$，$\\tau=3-2\\sqrt{2}$，$\\omega_3=(-1+i\\sqrt{3})/2=e^{2\\pi i/3}$。\n\n证明 $U_4^{\\mathrm c}$ 是酉矩阵，且它达到平均单量子比特反相干度的全局最小值，即\n\n$$\n\\mathcal B_1(U)\\ge \\frac19\\qquad(U\\in\\mathrm U(4)),\n\\qquad\n\\mathcal B_1(U_4^{\\mathrm c})=\\frac19.\n$$",
+          "title": "Rudziński–Burchardt–Życzkowski 关于自旋 3/2 最经典标准正交基的猜想 1",
+          "value": "该下界确定了自旋 3/2 完备正交测量所能达到的最低平均反相干度。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Marcin Rudziński",
+          "Adam Burchardt",
+          "Karol Życzkowski"
+        ],
+        "locator": "arXiv:2306.00532v3, §4.2, Conjecture 1, printed and PDF p. 7. The proposed matrix is Eq. (21), p. 6. The Dicke map is Eq. (8), p. 3, and the score and column convention are in §§3–4, Eqs. (12)–(15), p. 4.",
+        "path": "README.md",
+        "prior_credit": "The paper derives the candidate under symmetry constraints and poses global optimality as Conjecture 1. TrureTuring formalizes the unrestricted lower bound, the unitarity of Eq. (21), and equality there in D5.S3.Quantum.Measurement.SpinThreeHalvesClassicalBasis.result at 0bfd2147cbda680ea2e9b4872abf86ad8ca7d1e5.",
+        "revision": "576906c3b0afc05a830c7075a9faa45b70989568",
+        "sha256": "901053a5fa6cbf9ea1889fcf683e5c753ac99b7f1cfd178436563c57c94323f9"
+      },
+      "state": "preparing",
+      "target_digest": "52970cb81ccbd2a114df39fffe731217e49ff3bda4b5f0194537bd9ff3ef1641"
+    }
+  }
 }
