@@ -1,0 +1,125 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Work in the spin-$3/2$ space $\\mathcal H_4\\cong\\mathbb C^4$, in the angular momentum basis $|3/2,3/2-k\\rangle$ for $k=0,1,2,3$. Each $U\\in\\mathrm U(4)$ represents an orthonormal basis whose vectors $\\psi_i$ are its columns. For a unit vector $\\psi$, the map $F$ of Eq. (8) sends the $k$th spin basis vector to the normalized three-qubit Dicke state with $k$ ones. For bits $a,b,c,d\\in\\{0,1\\}$, the Dicke amplitudes and the reduced density matrix obtained by tracing out the first two qubits are given by",
+      "id": "domain-and-columns",
+      "lean_fragment": "noncomputable def SpinThreeHalvesClassicalBasis.basisAnticoherence (U : Matrix (Fin 4) (Fin 4) ℂ) : ℝ :=\n  (1 / 4) * ∑ i, SpinThreeHalvesClassicalBasis.anticoherence (fun k => U k i)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Work in the spin-$3/2$ space $\\mathcal H_4\\cong\\mathbb C^4$, in the angular momentum basis $|3/2,3/2-k\\rangle$ for $k=0,1,2,3$. Each $U\\in\\mathrm U(4)$ represents an orthonormal basis whose vectors $\\psi_i$ are its columns. For a unit vector $\\psi$, the map $F$ of Eq. (8) sends the $k$th spin basis vector to the normalized three-qubit Dicke state with $k$ ones. For bits $a,b,c,d\\in\\{0,1\\}$, the Dicke amplitudes and the reduced density matrix obtained by tracing out the first two qubits are given by\n\n$$\nF(\\psi)_{abc}=\\frac{\\psi_{a+b+c}}{\\sqrt{\\binom{3}{a+b+c}}},",
+      "id": "dicke-amplitudes",
+      "lean_fragment": "/-- The normalized three-qubit Dicke embedding, with the number of ones as spin index. -/\nnoncomputable def SpinThreeHalvesClassicalBasis.dicke (ψ : Fin 4 → ℂ) (x : Fin 2 × Fin 2 × Fin 2) : ℂ :=\n  ψ ⟨x.1.val + x.2.1.val + x.2.2.val, by omega⟩ /\n    (Real.sqrt (Nat.choose 3 (x.1.val + x.2.1.val + x.2.2.val) : ℝ) : ℂ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\rho_1(\\psi)_{cd}=\\sum_{a,b\\in\\{0,1\\}}F(\\psi)_{abc}\\overline{F(\\psi)_{abd}}.",
+      "id": "partial-trace",
+      "lean_fragment": "/-- Trace over the first two qubits. -/\nnoncomputable def SpinThreeHalvesClassicalBasis.reducedState (ψ : Fin 4 → ℂ) : Matrix (Fin 2) (Fin 2) ℂ :=\n  fun c d => ∑ a : Fin 2, ∑ b : Fin 2,\n    SpinThreeHalvesClassicalBasis.dicke ψ (a, b, c) * star (SpinThreeHalvesClassicalBasis.dicke ψ (a, b, d))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\mathcal A_1(\\psi)=2\\bigl(1-\\operatorname{tr}(\\rho_1(\\psi)^2)\\bigr),",
+      "id": "state-score",
+      "lean_fragment": "noncomputable def SpinThreeHalvesClassicalBasis.anticoherence (ψ : Fin 4 → ℂ) : ℝ :=\n  2 * (1 - (SpinThreeHalvesClassicalBasis.reducedState ψ * SpinThreeHalvesClassicalBasis.reducedState ψ).trace.re)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\mathcal B_1(U)=\\frac14\\sum_{i=0}^3\\mathcal A_1(\\psi_i).",
+      "id": "basis-mean",
+      "lean_fragment": "noncomputable def SpinThreeHalvesClassicalBasis.basisAnticoherence (U : Matrix (Fin 4) (Fin 4) ℂ) : ℝ :=\n  (1 / 4) * ∑ i, SpinThreeHalvesClassicalBasis.anticoherence (fun k => U k i)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $U_4^{\\mathrm c}$ be the matrix in Eq. (21).\n\n$$\nU_4^{\\mathrm c}=\\frac{1}{\\sqrt{18(3-2\\sqrt{2})}}\n\\begin{pmatrix}\n1 & 1 & 1 & \\tau\\sqrt{3}\\\\\n\\nu & \\nu\\omega_3 & \\nu\\omega_3^2 & 0\\\\\n\\nu & \\nu\\omega_3^2 & \\nu\\omega_3 & 0\\\\\n\\tau & \\tau & \\tau & -\\sqrt{3}\n\\end{pmatrix}.\n$$\n\nHere $\\nu=\\sqrt{3}(2-\\sqrt{2})$, $\\tau=3-2\\sqrt{2}$ and $\\omega_3=(-1+i\\sqrt{3})/2=e^{2\\pi i/3}$.",
+      "id": "candidate-matrix",
+      "lean_fragment": "/-- The matrix in Eq. (21), with the algebraic expression for the cube root of unity. -/\nnoncomputable def SpinThreeHalvesClassicalBasis.classicalBasis : Matrix (Fin 4) (Fin 4) ℂ :=\n  let ν : ℂ := (Real.sqrt 3 : ℂ) * (2 - (Real.sqrt 2 : ℂ))\n  let τ : ℂ := 3 - 2 * (Real.sqrt 2 : ℂ)\n  let ω : ℂ := (-1 + I * (Real.sqrt 3 : ℂ)) / 2\n  (1 / (Real.sqrt (18 * (3 - 2 * Real.sqrt 2)) : ℂ)) •\n    !![1, 1, 1, τ * (Real.sqrt 3 : ℂ);\n       ν, ν * ω, ν * ω ^ 2, 0;\n       ν, ν * ω ^ 2, ν * ω, 0;\n       τ, τ, τ, -(Real.sqrt 3 : ℂ)]",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\mathcal B_1(U)\\ge \\frac19\\qquad(U\\in\\mathrm U(4)),",
+      "id": "global-lower-bound",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  (∀ U ∈ Matrix.unitaryGroup (Fin 4) ℂ, 1 / 9 ≤ SpinThreeHalvesClassicalBasis.basisAnticoherence U) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Show that $U_4^{\\mathrm c}$ is unitary and attains the global minimum of the mean one-qubit anticoherence, namely",
+      "id": "candidate-unitarity",
+      "lean_fragment": "    SpinThreeHalvesClassicalBasis.classicalBasis ∈ Matrix.unitaryGroup (Fin 4) ℂ ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\mathcal B_1(U_4^{\\mathrm c})=\\frac19.",
+      "id": "candidate-attainment",
+      "lean_fragment": "    SpinThreeHalvesClassicalBasis.basisAnticoherence SpinThreeHalvesClassicalBasis.classicalBasis = 1 / 9",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-576906c3b0afc05a830c7075a9faa45b70989568",
+  "reading": {
+    "en": {
+      "contribution": "The target formalizes the Dicke amplitudes, partial trace, scores and candidate. It requires a universal lower bound of one ninth, candidate unitarity, and exact equality at the candidate.",
+      "credit": "Marcin Rudziński, Adam Burchardt and Karol Życzkowski give the candidate and pose global optimality in Conjecture 1 of arXiv:2306.00532v3. TrureTuring proves all three obligations in the fixed declaration result.",
+      "motivation": "The order-one anticoherence of a spin state measures the mixedness of its one-qubit marginal under the Dicke embedding. Its minimum average over complete orthonormal bases gives the least average anticoherence of a spin-3/2 projective measurement.",
+      "statement": "Let $U_4^{\\mathrm c}$ be the matrix in Eq. (21).\n\n$$\nU_4^{\\mathrm c}=\\frac{1}{\\sqrt{18(3-2\\sqrt{2})}}\n\\begin{pmatrix}\n1 & 1 & 1 & \\tau\\sqrt{3}\\\\\n\\nu & \\nu\\omega_3 & \\nu\\omega_3^2 & 0\\\\\n\\nu & \\nu\\omega_3^2 & \\nu\\omega_3 & 0\\\\\n\\tau & \\tau & \\tau & -\\sqrt{3}\n\\end{pmatrix}.\n$$\n\nHere $\\nu=\\sqrt{3}(2-\\sqrt{2})$, $\\tau=3-2\\sqrt{2}$ and $\\omega_3=(-1+i\\sqrt{3})/2=e^{2\\pi i/3}$.\n\nShow that $U_4^{\\mathrm c}$ is unitary and attains the global minimum of the mean one-qubit anticoherence, namely\n\n$$\n\\mathcal B_1(U)\\ge \\frac19\\qquad(U\\in\\mathrm U(4)),\n\\qquad\n\\mathcal B_1(U_4^{\\mathrm c})=\\frac19.\n$$",
+      "title": "Rudziński–Burchardt–Życzkowski Conjecture 1 on the most classical spin-3/2 basis"
+    },
+    "zh": {
+      "contribution": "Lean 目标定义 Dicke 振幅、偏迹、态与基的评分以及候选矩阵。证明义务为全体酉基的均值至少为九分之一、候选酉性和候选处取等。",
+      "credit": "Marcin Rudziński、Adam Burchardt 和 Karol Życzkowski 给出候选矩阵并在 arXiv:2306.00532v3 的猜想 1 中提出其全局最优性。TrureTuring 的固定声明 result 证明三项义务。",
+      "motivation": "自旋态的一阶反相干度衡量 Dicke 嵌入后单量子比特约化态的混合程度。在完备标准正交基上最小化其平均值，可确定自旋 3/2 射影测量能达到的最低平均反相干度。",
+      "statement": "记式 (21) 的候选矩阵为 $U_4^{\\mathrm c}$。\n\n$$\nU_4^{\\mathrm c}=\\frac{1}{\\sqrt{18(3-2\\sqrt{2})}}\n\\begin{pmatrix}\n1 & 1 & 1 & \\tau\\sqrt{3}\\\\\n\\nu & \\nu\\omega_3 & \\nu\\omega_3^2 & 0\\\\\n\\nu & \\nu\\omega_3^2 & \\nu\\omega_3 & 0\\\\\n\\tau & \\tau & \\tau & -\\sqrt{3}\n\\end{pmatrix}.\n$$\n\n其中 $\\nu=\\sqrt{3}(2-\\sqrt{2})$，$\\tau=3-2\\sqrt{2}$，$\\omega_3=(-1+i\\sqrt{3})/2=e^{2\\pi i/3}$。\n\n证明 $U_4^{\\mathrm c}$ 是酉矩阵，且它达到平均单量子比特反相干度的全局最小值，即\n\n$$\n\\mathcal B_1(U)\\ge \\frac19\\qquad(U\\in\\mathrm U(4)),\n\\qquad\n\\mathcal B_1(U_4^{\\mathrm c})=\\frac19.\n$$",
+      "title": "Rudziński–Burchardt–Życzkowski 关于自旋 3/2 最经典标准正交基的猜想 1"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-220518-C6EB-SpinThreeHalvesClassicalBasis",
+  "review_scope": {
+    "boundary_cases": "Bit counts include zero and three and every binomial denominator is positive. The candidate radicand is positive and the global inequality admits equality.",
+    "correspondence": {
+      "conclusion": "Every competitor has mean one-qubit anticoherence at least 1/9. The specified matrix is unitary and its mean equals 1/9.",
+      "correspondence": "The source’s one-based angular momentum rows become zero-based Fin 4 coordinates, and Hermiticity makes the trace of the squared reduced matrix real.",
+      "definitions": "Equations (8) and (12)–(15) supply the Dicke map, one-qubit trace, purity and normalized scores. Equation (21) supplies the exact candidate.",
+      "hypotheses": "The competitors are complex unitary matrices of order four, whose columns are spin-3/2 states in the angular momentum coordinate order.",
+      "reviewer": "site-review-FV9mC3KQLPSpy8eXk35RXuDS0xtNuqWVK-ToLF7R8K8",
+      "scope": "The target gives global minimization of the order-one mean for spin 3/2 and attainment at the specified Eq. (21) basis.",
+      "source_statement": "Conjecture 1, §4.2, p. 7, says that Eq. (21) yields a most classical basis in H₄ and has B₁ equal to 1/9."
+    },
+    "dependencies": "Mathlib supplies matrices, finite sums, complex arithmetic, real square roots and unitarity. The separate solution uses the fixed TrureTuring result.",
+    "domains": "Lean uses Fin 4 coordinates over ℂ, complex matrices indexed by Fin 4, bit indices in Fin 2 and a real score.",
+    "nonvacuity": "The identity lies in the competitor domain, and the explicitly defined candidate must be a unitary witness attaining the bound.",
+    "preparer": "site-publication-576906c3b0afc05a830c7075a9faa45b70989568",
+    "reviewer": "site-review-FV9mC3KQLPSpy8eXk35RXuDS0xtNuqWVK-ToLF7R8K8",
+    "source_sha256": "901053a5fa6cbf9ea1889fcf683e5c753ac99b7f1cfd178436563c57c94323f9",
+    "target_digest": "52970cb81ccbd2a114df39fffe731217e49ff3bda4b5f0194537bd9ff3ef1641"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Marcin Rudziński",
+      "Adam Burchardt",
+      "Karol Życzkowski"
+    ],
+    "locator": "arXiv:2306.00532v3, §4.2, Conjecture 1, printed and PDF p. 7. The proposed matrix is Eq. (21), p. 6. The Dicke map is Eq. (8), p. 3, and the score and column convention are in §§3–4, Eqs. (12)–(15), p. 4.",
+    "path": "README.md",
+    "prior_credit": "The paper derives the candidate under symmetry constraints and poses global optimality as Conjecture 1. TrureTuring formalizes the unrestricted lower bound, the unitarity of Eq. (21), and equality there in D5.S3.Quantum.Measurement.SpinThreeHalvesClassicalBasis.result at 0bfd2147cbda680ea2e9b4872abf86ad8ca7d1e5.",
+    "revision": "576906c3b0afc05a830c7075a9faa45b70989568",
+    "sha256": "901053a5fa6cbf9ea1889fcf683e5c753ac99b7f1cfd178436563c57c94323f9"
+  },
+  "source_digest": "901053a5fa6cbf9ea1889fcf683e5c753ac99b7f1cfd178436563c57c94323f9",
+  "sources": {
+    "README.md": {
+      "sha256": "901053a5fa6cbf9ea1889fcf683e5c753ac99b7f1cfd178436563c57c94323f9"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped BigOperators Matrix ComplexOrder\nopen Matrix Complex\n\n-- Definitions aligned with D5.S3.Quantum.Measurement.SpinThreeHalvesClassicalBasis.claim at 0bfd2147cbda680ea2e9b4872abf86ad8ca7d1e5.\n/-- The normalized three-qubit Dicke embedding, with the number of ones as spin index. -/\nnoncomputable def SpinThreeHalvesClassicalBasis.dicke (ψ : Fin 4 → ℂ) (x : Fin 2 × Fin 2 × Fin 2) : ℂ :=\n  ψ ⟨x.1.val + x.2.1.val + x.2.2.val, by omega⟩ /\n    (Real.sqrt (Nat.choose 3 (x.1.val + x.2.1.val + x.2.2.val) : ℝ) : ℂ)\n\n/-- Trace over the first two qubits. -/\nnoncomputable def SpinThreeHalvesClassicalBasis.reducedState (ψ : Fin 4 → ℂ) : Matrix (Fin 2) (Fin 2) ℂ :=\n  fun c d => ∑ a : Fin 2, ∑ b : Fin 2,\n    SpinThreeHalvesClassicalBasis.dicke ψ (a, b, c) * star (SpinThreeHalvesClassicalBasis.dicke ψ (a, b, d))\n\nnoncomputable def SpinThreeHalvesClassicalBasis.anticoherence (ψ : Fin 4 → ℂ) : ℝ :=\n  2 * (1 - (SpinThreeHalvesClassicalBasis.reducedState ψ * SpinThreeHalvesClassicalBasis.reducedState ψ).trace.re)\n\nnoncomputable def SpinThreeHalvesClassicalBasis.basisAnticoherence (U : Matrix (Fin 4) (Fin 4) ℂ) : ℝ :=\n  (1 / 4) * ∑ i, SpinThreeHalvesClassicalBasis.anticoherence (fun k => U k i)\n\n/-- The matrix in Eq. (21), with the algebraic expression for the cube root of unity. -/\nnoncomputable def SpinThreeHalvesClassicalBasis.classicalBasis : Matrix (Fin 4) (Fin 4) ℂ :=\n  let ν : ℂ := (Real.sqrt 3 : ℂ) * (2 - (Real.sqrt 2 : ℂ))\n  let τ : ℂ := 3 - 2 * (Real.sqrt 2 : ℂ)\n  let ω : ℂ := (-1 + I * (Real.sqrt 3 : ℂ)) / 2\n  (1 / (Real.sqrt (18 * (3 - 2 * Real.sqrt 2)) : ℂ)) •\n    !![1, 1, 1, τ * (Real.sqrt 3 : ℂ);\n       ν, ν * ω, ν * ω ^ 2, 0;\n       ν, ν * ω ^ 2, ν * ω, 0;\n       τ, τ, τ, -(Real.sqrt 3 : ℂ)]\n\ndef wishpool_target_prop : Prop :=\n  (∀ U ∈ Matrix.unitaryGroup (Fin 4) ℂ, 1 / 9 ≤ SpinThreeHalvesClassicalBasis.basisAnticoherence U) ∧\n    SpinThreeHalvesClassicalBasis.classicalBasis ∈ Matrix.unitaryGroup (Fin 4) ℂ ∧\n    SpinThreeHalvesClassicalBasis.basisAnticoherence SpinThreeHalvesClassicalBasis.classicalBasis = 1 / 9\n",
+    "state": "preparing",
+    "target_digest": "52970cb81ccbd2a114df39fffe731217e49ff3bda4b5f0194537bd9ff3ef1641"
+  },
+  "target_id": "proposition"
+}
